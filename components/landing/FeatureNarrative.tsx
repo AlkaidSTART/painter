@@ -59,12 +59,24 @@ export default function FeatureNarrative() {
         tl.fromTo(
           imageWrapper,
           { opacity: 0, scale: 0.9, filter: "blur(15px)", y: 60 },
-          { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, ease: "power3.out" }
+          {
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            y: 0,
+            ease: "power3.out",
+          },
         ).fromTo(
           textElements,
           { opacity: 0, y: 40, filter: "blur(10px)" },
-          { opacity: 1, y: 0, filter: "blur(0px)", stagger: 0.1, ease: "power3.out" },
-          "<0.2"
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            stagger: 0.1,
+            ease: "power3.out",
+          },
+          "<0.2",
         );
 
         // Smooth continuous parallax for the image inside the container
@@ -81,7 +93,7 @@ export default function FeatureNarrative() {
                 end: "bottom top",
                 scrub: true,
               },
-            }
+            },
           );
         }
       });
@@ -90,9 +102,12 @@ export default function FeatureNarrative() {
   );
 
   return (
-    <section ref={containerRef} className="py-40 bg-[#FAFAFA] relative overflow-hidden">
+    <section
+      ref={containerRef}
+      className="py-24 bg-[#FAFAFA] relative overflow-hidden"
+    >
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center mb-32">
+        <div className="max-w-3xl mx-auto text-center mb-20">
           <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-black/5 border border-black/10 text-sm font-medium tracking-widest text-gray-600 mb-6 shadow-sm">
             <span>PERFORMANCE</span>
           </div>
@@ -100,21 +115,24 @@ export default function FeatureNarrative() {
             A seamless workflow
           </h2>
           <p className="text-xl md:text-2xl text-gray-500 font-light text-balance leading-relaxed">
-            We’ve removed the friction between imagination and reality. Build faster, create better.
+            We’ve removed the friction between imagination and reality. Build
+            faster, create better.
           </p>
         </div>
 
-        <div className="space-y-40">
+        <div className="space-y-24">
           {features.map((feature, idx) => (
             <div
               key={idx}
-              className={`feature-panel flex flex-col md:flex-row gap-16 lg:gap-24 items-center ${
+              className={`feature-panel flex flex-col md:flex-row gap-12 lg:gap-16 items-center ${
                 idx % 2 === 1 ? "md:flex-row-reverse" : ""
               }`}
             >
               {/* Graphic Side */}
-              <div className="feature-image-wrapper w-full md:w-1/2 aspect-[4/3] rounded-[2.5rem] bg-gradient-to-br border border-white/60 flex items-center justify-center p-4 relative overflow-hidden backdrop-blur-2xl shadow-2xl shadow-gray-200/50">
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-40`} />
+              <div className="feature-image-wrapper w-full md:w-1/2 aspect-video rounded-[2.5rem] bg-gradient-to-br border border-white/60 flex items-center justify-center p-4 relative overflow-hidden backdrop-blur-2xl shadow-2xl shadow-gray-200/50">
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-40`}
+                />
                 <div className="w-full h-full relative rounded-[2rem] overflow-hidden shadow-inner border border-white/40">
                   <div className="img-parallax w-full h-[130%] -top-[15%] relative">
                     <Image

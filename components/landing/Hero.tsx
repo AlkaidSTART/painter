@@ -33,7 +33,7 @@ export default function Hero() {
           duration: 1.8,
           stagger: 0.15,
         },
-        "-=1.4"
+        "-=1.4",
       );
 
       gsap.to(".floating-img-1", {
@@ -69,7 +69,7 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
-      
+
       // Parallax scroll effect
       gsap.to(".hero-content", {
         y: "20%",
@@ -89,7 +89,7 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#FAFAFA] pt-32 pb-20"
+      className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#FAFAFA] pt-24 pb-12"
     >
       <div className="bg-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[#7C6CFF]/20 via-[#6AA6FF]/10 to-transparent rounded-full blur-[100px] opacity-40 pointer-events-none" />
 
@@ -118,8 +118,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative h-[600px] w-full hidden lg:block">
-          <div className="floating-img floating-img-1 absolute top-10 left-0 w-64 h-80 rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-10 border border-white/60">
+        <div className="relative h-[500px] w-full hidden lg:block">
+          <div className="floating-img floating-img-1 absolute top-4 left-0 w-56 h-72 rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-10 border border-white/60">
             <Image
               src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=800&ixlib=rb-4.0.3"
               alt="Abstract gradient"
@@ -128,7 +128,7 @@ export default function Hero() {
               className="object-cover"
             />
           </div>
-          <div className="floating-img floating-img-2 absolute top-32 right-0 w-72 h-[380px] rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-20 backdrop-blur-md border border-white/80">
+          <div className="floating-img floating-img-2 absolute top-20 right-0 w-64 h-[320px] rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-20 backdrop-blur-md border border-white/80">
             <Image
               src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800&ixlib=rb-4.0.3"
               alt="Abstract shapes"
@@ -137,7 +137,7 @@ export default function Hero() {
               className="object-cover"
             />
           </div>
-          <div className="floating-img floating-img-3 absolute -bottom-4 left-16 w-56 h-64 rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-30 border border-white/60">
+          <div className="floating-img floating-img-3 absolute bottom-0 left-16 w-48 h-56 rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-300/40 z-30 border border-white/60">
             <Image
               src="https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?auto=format&fit=crop&q=80&w=800&ixlib=rb-4.0.3"
               alt="Dark modern shapes"
