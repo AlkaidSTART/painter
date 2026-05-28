@@ -23,7 +23,7 @@ export default function PromptCenter() {
       if (!textRef.current) return;
       const tl = gsap.timeline({ repeat: -1 });
 
-      placeholders.forEach((_, index) => {
+      placeholders.forEach(() => {
         tl.to(textRef.current, {
           y: -15,
           opacity: 0,
