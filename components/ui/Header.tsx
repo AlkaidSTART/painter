@@ -14,8 +14,8 @@ export default function Header() {
     () => {
       gsap.fromTo(
         navRef.current,
-        { y: -50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 },
+        { y: -20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.2 },
       );
     },
     { scope: navRef },
@@ -24,35 +24,34 @@ export default function Header() {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Explore", path: "/explore" },
-    { name: "Login", path: "/login" },
   ];
 
   return (
-    <div
+    <header
       ref={navRef}
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-8 pointer-events-none"
     >
-      <nav className="pointer-events-auto bg-white/70 backdrop-blur-xl border border-white/50 shadow-lg shadow-gray-200/50 rounded-full px-2 py-2 flex items-center gap-2">
+      <nav className="pointer-events-auto flex items-center p-1 bg-white/30 backdrop-blur-2xl border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.04)] rounded-full">
         {navLinks.map((link) => {
           const isActive = pathname === link.path;
           return (
             <Link
               key={link.path}
               href={link.path}
-              className={`relative px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 ${
+              className={`relative px-6 py-2 rounded-full text-[14px] font-medium tracking-wide transition-all duration-500 ease-out ${
                 isActive
-                  ? "text-white"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100/50"
+                  ? "text-gray-900"
+                  : "text-gray-500 hover:text-gray-900 hover:bg-white/50"
               }`}
             >
               {isActive && (
-                <div className="absolute inset-0 bg-[#7C6CFF] rounded-full shadow-md z-0" />
+                <div className="absolute inset-0 bg-white rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04] z-0" />
               )}
               <span className="relative z-10">{link.name}</span>
             </Link>
           );
         })}
       </nav>
-    </div>
+    </header>
   );
 }
